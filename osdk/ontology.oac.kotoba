@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7131
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.paintingsitecoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7131")
+  (:iri-base "https://itonami.cloud/ns/painting-site-coordination#")
+
+  (class :painting-site-coordination/PaintingCrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:painting-site-coordination/DomainGovernedArtifact])
+    (:primary-key :painting-site-coordination/crewMemberId)
+    (:required [:painting-site-coordination/crewMemberId :painting-site-coordination/givenName :painting-site-coordination/familyName :painting-site-coordination/certificationLevel :painting-site-coordination/identityHash :painting-site-coordination/hireDate :painting-site-coordination/activeStatus :painting-site-coordination/taskId])
+    (:invariant "The actor pipeline must follow the sequence :intake -> :advise -> :govern -> :decide -> :commit with optional :request-approval and :hold br")
+    (:meaning "governed-actor"))
+
+  (class :painting-site-coordination/JobSite
+    (:extends [:kotoba/Resource])
+    (:implements [:painting-site-coordination/DomainGovernedArtifact])
+    (:primary-key :painting-site-coordination/siteId)
+    (:required [:painting-site-coordination/siteId :painting-site-coordination/siteName :painting-site-coordination/surfaceAreaSquareMeters :painting-site-coordination/structuralRiskScore :painting-site-coordination/environmentalHumidity :painting-site-coordination/lastInspection :painting-site-coordination/siteActive :painting-site-coordination/taskId])
+    (:invariant "The governor must independently evaluate each task against hard invariants (structural risk, environmental conditions) and soft invariants (")
+    (:meaning "governor"))
+
+  (class :painting-site-coordination/PaintTask
+    (:extends [:kotoba/Resource])
+    (:implements [:painting-site-coordination/DomainGovernedArtifact])
+    (:primary-key :painting-site-coordination/taskId)
+    (:required [:painting-site-coordination/taskId :painting-site-coordination/taskDescription :painting-site-coordination/estimatedDurationHours :painting-site-coordination/governorDecision :painting-site-coordination/taskStatus :painting-site-coordination/createdTimestamp :painting-site-coordination/requiresApproval])
+    (:invariant "The advisor must provide a recommendation before the governor evaluates the task; no governor decision may be made without a preceding advis")
+    (:meaning "advisor"))
+
+  (class :painting-site-coordination/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:painting-site-coordination/DomainGovernedArtifact])
+    (:primary-key :painting-site-coordination/orderId)
+    (:required [:painting-site-coordination/orderId :painting-site-coordination/materialType :painting-site-coordination/quantity :painting-site-coordination/unitCost :painting-site-coordination/orderDate :painting-site-coordination/deliveryDate :painting-site-coordination/orderFulfilled :painting-site-coordination/siteId])
+    (:invariant "All actor state transitions must be persisted to the store before any downstream action is taken; the store is the single source of truth fo")
+    (:meaning "state-store"))
+
+  (class :painting-site-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:painting-site-coordination/DomainGovernedArtifact])
+    (:primary-key :painting-site-coordination/ledgerEntryId)
+    (:required [:painting-site-coordination/ledgerEntryId :painting-site-coordination/eventTimestamp :painting-site-coordination/eventType :painting-site-coordination/actorState :painting-site-coordination/governorVerdict :painting-site-coordination/measurementPayload :painting-site-coordination/ledgerImmutable :painting-site-coordination/taskId])
+    (:invariant "Structural risk scores and environmental measurements must be obtained from the physics probe (scripts/physai_measure.py) before governor ev")
+    (:meaning "measurement-probe"))
+
+  (class :painting-site-coordination/PaintCrewGovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:painting-site-coordination/DomainGovernedArtifact])
+    (:primary-key :painting-site-coordination/policyId)
+    (:required [:painting-site-coordination/policyId :painting-site-coordination/policyName :painting-site-coordination/hardInvariantMaxRisk :painting-site-coordination/softInvariantMaxDuration :painting-site-coordination/escalationThreshold :painting-site-coordination/policyActive :painting-site-coordination/lastModified :painting-site-coordination/taskId])
+    (:invariant "Every state transition, governor decision, and physics measurement must be recorded as an audit ledger entry; entries are append-only and ca")
+    (:meaning "immutable-ledger"))
+
+  (relation :painting-site-coordination/assignedToCrew
+    (:from :painting-site-coordination/PaintTask)
+    (:to :painting-site-coordination/PaintingCrewMember)
+    (:foreign-key :painting-site-coordination/taskId))
+
+  (relation :painting-site-coordination/locatedAtSite
+    (:from :painting-site-coordination/PaintTask)
+    (:to :painting-site-coordination/JobSite)
+    (:foreign-key :painting-site-coordination/taskId))
+
+  (relation :painting-site-coordination/fulfillsOrder
+    (:from :painting-site-coordination/JobSite)
+    (:to :painting-site-coordination/SupplyOrder)
+    (:foreign-key :painting-site-coordination/siteId))
+
+  (relation :painting-site-coordination/recordedByLedger
+    (:from :painting-site-coordination/PaintTask)
+    (:to :painting-site-coordination/AuditLedgerEntry)
+    (:foreign-key :painting-site-coordination/taskId))
+
+  (relation :painting-site-coordination/governedByPolicy
+    (:from :painting-site-coordination/PaintTask)
+    (:to :painting-site-coordination/PaintCrewGovernorPolicy)
+    (:foreign-key :painting-site-coordination/taskId))
+
+  (action :painting-site-coordination/assign-crew-to-task
+    (:target :painting-site-coordination/PaintTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns one or more painting crew members to a specific painting task, validating certification levels against the governor policy."))
+
+  (action :painting-site-coordination/submit-task-for-governance
+    (:target :painting-site-coordination/PaintTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transitions a painting task from intake state through the advise and govern pipeline stages, triggering governor evaluation."))
+
+  (action :painting-site-coordination/approve-governed-task
+    (:target :painting-site-coordination/PaintTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Provides human-in-the-loop approval for a task that was escalated by the governor, allowing it to proceed to commit."))
+
+  (action :painting-site-coordination/place-supply-order
+    (:target :painting-site-coordination/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new supply order for painting materials linked to a job site, coordinated by the supply robot."))
+
+  (action :painting-site-coordination/seal-audit-ledger-entry
+    (:target :painting-site-coordination/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an audit ledger entry as immutable, preventing further modification and ensuring traceability."))
+
+  (action :painting-site-coordination/update-governor-policy
+    (:target :painting-site-coordination/PaintCrewGovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Modifies hard or soft invariant thresholds in the governor policy, affecting all future task governance decisions."))
+
+)
