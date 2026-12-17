@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PaintTask } from './PaintTask.js';
+import type { Isco7131SchemeEntry } from './Isco7131SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,52 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PaintingCrewMember {
+export namespace Isco7131Receipt {
   export type PropertyKeys =
-    | 'activeStatus'
-    | 'certificationLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'crewMemberId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'familyName'
-    | 'givenName'
     | 'governanceStatus'
-    | 'hireDate'
-    | 'identityHash'
-    | 'taskId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly assignedTask: $SingleLinkAccessor<PaintTask>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7131SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStatus'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeStatus: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CertificationLevel'
-     */
-    readonly certificationLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CrewMemberId'
-     */
-    readonly crewMemberId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,39 +64,45 @@ export namespace PaintingCrewMember {
     /**
      *   property status: active
      *
-     *   display name: 'FamilyName'
-     */
-    readonly familyName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GivenName'
-     */
-    readonly givenName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HireDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hireDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IdentityHash'
+     *   display name: 'ReceiptId'
      */
-    readonly identityHash: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TaskId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly taskId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,38 +115,44 @@ export namespace PaintingCrewMember {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PaintingCrewMember, PaintingCrewMember.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7131Receipt, Isco7131Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PaintingCrewMember.Props = keyof PaintingCrewMember.Props,
-  > = $Osdk.Instance<PaintingCrewMember, OPTIONS, K>;
+    K extends keyof Isco7131Receipt.Props = keyof Isco7131Receipt.Props,
+  > = $Osdk.Instance<Isco7131Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PaintingCrewMember.Props = keyof PaintingCrewMember.Props,
+    K extends keyof Isco7131Receipt.Props = keyof Isco7131Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PaintingCrewMember extends $ObjectTypeDefinition {
+export interface Isco7131Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PaintingCrewMember';
-  primaryKeyApiName: 'crewMemberId';
+  apiName: 'Isco7131Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PaintingCrewMember.ObjectSet;
-    props: PaintingCrewMember.Props;
-    linksType: PaintingCrewMember.Links;
-    strictProps: PaintingCrewMember.StrictProps;
-    requiredProps: 'crewMemberId';
-    apiName: 'PaintingCrewMember';
-    description: 'An individual worker assigned to a painting crew, tracked under the governor-gated actor with identity and safety certification records.';
-    displayName: 'Painting Crew Member';
+    objectSet: Isco7131Receipt.ObjectSet;
+    props: Isco7131Receipt.Props;
+    linksType: Isco7131Receipt.Links;
+    strictProps: Isco7131Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7131Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7131.';
+    displayName: 'ISCO-7131 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,42 +160,30 @@ export interface PaintingCrewMember extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedTask: $ObjectMetadata.Link<PaintTask, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco7131SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'crewMemberId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStatus'
+       *   display name: 'CanonicalTargetId'
        */
-      activeStatus: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CertificationLevel'
-       */
-      certificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CrewMemberId'
-       */
-      crewMemberId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,39 +199,45 @@ export interface PaintingCrewMember extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FamilyName'
-       */
-      familyName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GivenName'
-       */
-      givenName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HireDate'
+       *   display name: 'OntologyVerificationState'
        */
-      hireDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IdentityHash'
+       *   display name: 'ReceiptId'
        */
-      identityHash: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskId'
+       *   display name: 'RepositoryAnchorId'
        */
-      taskId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,22 +250,28 @@ export interface PaintingCrewMember extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PaintingCrewMember';
+    rid: 'ri.Isco7131Receipt';
     status: 'ACTIVE';
-    titleProperty: 'crewMemberId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PaintingCrewMember = {
+export const Isco7131Receipt = {
   type: 'object',
-  apiName: 'PaintingCrewMember',
+  apiName: 'Isco7131Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'crewMemberId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PaintingCrewMember',
+    rid: 'ri.Isco7131Receipt',
   },
-} satisfies PaintingCrewMember & { internalDoNotUseMetadata: { rid: string } } as PaintingCrewMember;
+} satisfies Isco7131Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7131Receipt;
